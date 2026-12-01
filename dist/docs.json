@@ -1,0 +1,91 @@
+{
+  "api": {
+    "name": "SimCountryPlugin",
+    "slug": "simcountryplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "getSimInfo",
+        "signature": "() => any",
+        "parameters": [],
+        "returns": "any",
+        "tags": [
+          {
+            "name": "since",
+            "text": "1.0.0"
+          }
+        ],
+        "docs": "Read the SIM and network country and operator.\n\nAndroid only, and needs no runtime permission. On iOS and the web this\nresolves with every field `null` (iOS 16.4+ returns placeholder carrier\nvalues, so nothing is read). Never rejects.",
+        "complexTypes": [
+          "SimInfo"
+        ],
+        "slug": "getsiminfo"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "SimInfo",
+      "slug": "siminfo",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "simCountry",
+          "tags": [],
+          "docs": "ISO 3166-1 alpha-2 country of the SIM card, uppercase (e.g. `ZA`).\n`null` when unavailable.",
+          "complexTypes": [],
+          "type": "string | null"
+        },
+        {
+          "name": "simOperator",
+          "tags": [],
+          "docs": "MCC+MNC digits of the SIM operator (e.g. `65501`). `null` when unavailable.",
+          "complexTypes": [],
+          "type": "string | null"
+        },
+        {
+          "name": "mcc",
+          "tags": [],
+          "docs": "Mobile country code: first 3 digits of `simOperator`.",
+          "complexTypes": [],
+          "type": "string | null"
+        },
+        {
+          "name": "mnc",
+          "tags": [],
+          "docs": "Mobile network code: remaining digits of `simOperator`.",
+          "complexTypes": [],
+          "type": "string | null"
+        },
+        {
+          "name": "networkCountry",
+          "tags": [],
+          "docs": "ISO 3166-1 alpha-2 country of the network the device is registered on,\nuppercase. `null` when unavailable (no signal, flight mode, CDMA).",
+          "complexTypes": [],
+          "type": "string | null"
+        },
+        {
+          "name": "networkOperator",
+          "tags": [],
+          "docs": "MCC+MNC digits of the registered network operator.",
+          "complexTypes": [],
+          "type": "string | null"
+        },
+        {
+          "name": "networkMcc",
+          "tags": [],
+          "docs": "Mobile country code: first 3 digits of `networkOperator`.",
+          "complexTypes": [],
+          "type": "string | null"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}
